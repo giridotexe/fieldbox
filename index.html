@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Physics Sandbox</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        overflow: hidden;
+        user-select: none;
+      }
+      canvas {
+        display: block;
+      }
+      #hud {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 12px;
+        line-height: 1.6;
+        pointer-events: none;
+        backdrop-filter: blur(4px);
+      }
+      #hud kbd {
+        background: rgba(148, 163, 184, 0.2);
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: #f8fafc;
+      }
+      #legend-toggle {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        background: rgba(15, 23, 42, 0.82);
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+        transition: background 0.15s, border-color 0.15s;
+      }
+      #legend-toggle:hover {
+        background: rgba(30, 41, 59, 0.92);
+        border-color: rgba(148, 163, 184, 0.5);
+      }
+      #legend-toggle.active {
+        border-color: #38bdf8;
+        color: #f8fafc;
+      }
+      #heatmap-legend {
+        position: fixed;
+        top: 56px;
+        right: 14px;
+        width: 300px;
+        background: rgba(15, 23, 42, 0.84);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 11px;
+        pointer-events: none;
+        backdrop-filter: blur(4px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      #heatmap-legend.hidden {
+        opacity: 0;
+        transform: translateY(-10px);
+        visibility: hidden;
+      }
+      .legend-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        color: #f8fafc;
+        font-weight: 600;
+      }
+      .legend-bar {
+        height: 12px;
+        width: 100%;
+        border-radius: 6px;
+        background: linear-gradient(
+          to right,
+          hsl(235, 92%, 48%) 0%,
+          hsl(176, 92%, 53%) 25%,
+          hsl(118, 92%, 57%) 50%,
+          hsl(59, 92%, 62%) 75%,
+          hsl(0, 92%, 66%) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .legend-ticks {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+        color: #94a3b8;
+      }
+      .legend-note {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(148, 163, 184, 0.15);
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pin-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f8fafc;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <div id="hud">
+      <div id="stats">Bodies: 0 | Walls: 0 | Tool: BALL | Heatmap: OFF | FPS: 60</div>
+      <div><kbd>Left Click/Drag</kbd> Place / Slingshot / Cut &nbsp;|&nbsp; <kbd>Right Hold</kbd> Black hole (+<kbd>Shift</kbd> repulse) &nbsp;|&nbsp; <kbd>Esc</kbd> Ball tool</div>
+      <div><kbd>W</kbd> Wall &nbsp;|&nbsp; <kbd>E</kbd> Erase/Cut &nbsp;|&nbsp; <kbd>Z</kbd> Undo wall &nbsp;|&nbsp; <kbd>T</kbd> Cloth &nbsp;|&nbsp; <kbd>R</kbd> Rope &nbsp;|&nbsp; <kbd>B</kbd> Burst (+200) &nbsp;|&nbsp; <kbd>H</kbd> Heatmap &nbsp;|&nbsp; <kbd>L</kbd> Legend &nbsp;|&nbsp; <kbd>G</kbd> Grid &nbsp;|&nbsp; <kbd>C</kbd> Clear</div>
+    </div>
+
+    <button id="legend-toggle" type="button">Heatmap Legend (L)</button>
+
+    <div id="heatmap-legend" class="hidden">
+      <div class="legend-header">
+        <span>Velocity Heatmap</span>
+        <span>px/s</span>
+      </div>
+      <div class="legend-bar"></div>
+      <div class="legend-ticks">
+        <span>0 (Rest)</span>
+        <span>225</span>
+        <span>450</span>
+        <span>675</span>
+        <span>900+</span>
+      </div>
+      <div class="legend-note">
+        <span class="pin-dot"></span>
+        <span>White nodes = Static / Pinned</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
